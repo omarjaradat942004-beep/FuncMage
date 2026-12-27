@@ -81,13 +81,13 @@ def main() -> None:
 
     comb = spell_combiner(heal, fireball)
     print(comb("Dragon", 50))
-    print()
+    print("================================")
     fire_amp = power_amplifier(fireball, 3)
     print(fire_amp("Dragon", 50))
-    print()
+    print("================================")
     cond = conditional_caster(is_strong_enough, heal)
     print(cond("Dragon", 5))
-    print()
+    print("================================")
     all_spells = spell_sequence(lst_spells)
     print(all_spells("Dragon", 50))
 
