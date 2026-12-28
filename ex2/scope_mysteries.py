@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from typing import Any
 
 
 def mage_counter() -> Callable[[], int]:
@@ -32,8 +33,27 @@ def enchantment_factory(enchantment_type: str) -> Callable[[str], str]:
     return (enchant)
 
 
-def memory_vault() -> dict[str, Callable]:
-    pass
+def memory_vault() -> dict[str, Callable[..., Any]]:
+
+    storage = {}
+
+    def store(key: Any, value: Any) -> None:
+
+        storage[key] = value
+
+    def recall(key: Any) -> Any:
+        if (key not in storage):
+            return ("Memory not found")
+
+        else:
+            return (storage[key])
+
+    vault: dict[str, Callable[..., Any]] = {
+            "store": store,
+            "recall": recall
+        }
+
+    return (vault)
 
 
 def main() -> None:
